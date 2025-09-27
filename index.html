@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Catcher Form</title>
+</head>
+<body>
+    <h1 id="dream-form-title">Share Your Favorite Dream</h1>
+    <form id="dream-form" aria-labelledby="dream-form-title" novalidate>
+        <fieldset>
+        <legend>Dream Details</legend>
+        
+        <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-description" required/>
+            <p id="name-description" class="description">First and last name, if you’d like</p>
+            <p class="error" id="name-error" hidden>Enter your name</p>
+        </div>
+
+        <div class="field">
+            <label for="dream-description">Enter a brief description of the best dream you ever had</label>
+            <textarea 
+                id="dream-description" 
+                name="dream-description" 
+                aria-describedby="desc-hint desc-count" 
+                maxlength="500"
+                autocapitalize="sentences" 
+                spellcheck="true" 
+                rows="5" required
+            ></textarea>
+            <p id="desc-hint" class="hint">Up to 500 characters.</p>
+            <p id="desc-count" class="hint" aria-live="polite">500 characters remaining</p>
+            <p class="error" id="dream-description-error" hidden>Enter a description of your dream</p>
+        </div>
+
+        <div class="field">
+            <label for="age">How old were you when you had the dream?</label>
+            <input
+                id="age"
+                name="age"
+                type="number"
+                min="0"
+                max="120"
+                step="1"
+                autocomplete="off"
+                required
+                aria-describedby="age-hint"
+            />
+            <p id="age-hint" class="hint">Enter a number (0–120).</p>
+            <p class="error" id="age-error" hidden>Enter your age</p>
+        </div>
+
+
+        </fieldset>
+        <button type="submit">Submit</button>
+        <div id="form-status" role="status" aria-live="polite" class="sr-only"></div>
+    </form>
+    <script src="script.js"></script>
+</body>
+</html>
